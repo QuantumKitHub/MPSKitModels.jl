@@ -107,9 +107,11 @@ MPSKit.MPOHamiltonian(o::LocalOperator) = MPOHamiltonian(SumOfLocalOperators([o]
 function MPSKit.MPOHamiltonian(opps::SumOfLocalOperators)
     G = lattice(opps)
     pspaces = deduce_pspaces(opps)
+    # hand the terms to MPSKit as `inds => mpo` pairs, the form its constructors accept
+    terms = [linearize_index.(O.inds) => FiniteMPO(O.opp) for O in opps.opps]
     if isfinite(G)
-        return FiniteMPOHamiltonian(pspaces, opps.opps)
+        return FiniteMPOHamiltonian(pspaces, terms)
     else
-        return InfiniteMPOHamiltonian(pspaces, opps.opps)
+        return InfiniteMPOHamiltonian(pspaces, terms)
     end
 end

@@ -51,12 +51,12 @@ function frontandback_pattern(cylinder::InfiniteCylinder)
     L = cylinder.L
     N = cylinder.N
 
-    if iseven(L)
+    rung = if iseven(L)
         edge = L / 2
-        rung = Iterators.flatten(zip(1:edge, (edge + 1):L))
+        Iterators.flatten(zip(1:edge, (edge + 1):L))
     else
         edge = (L + 1) / 2
-        rung = Iterators.flatten((Iterators.flatten(zip(1:edge, (edge + 1):L)), edge))
+        Iterators.flatten((Iterators.flatten(zip(1:edge, (edge + 1):L)), edge))
     end
 
     inds = Iterators.flatten((rung .+ (L * (i - 1)) for i in 1:N))
